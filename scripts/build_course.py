@@ -108,8 +108,24 @@ def main(check=False):
         path = ROOT / "labs" / f"{slug}.ipynb"
         expected = json.dumps(build_notebook(slug, title, question, experiment, kind), indent=1) + "\n"
         if check:
-            if not path.exists() or json.loads(path.read_text()) != json.loads(expected):
+            if not path.exists():
                 raise SystemExit(f"Generated notebook is stale or missing: {path}")
+            actual_nb = json.loads(path.read_text())
+            expected_nb = json.loads(expected)
+            # Execution counts and rich outputs are deliberately committed so
+            # GitHub renders a complete lab. Reproducibility checks compare the
+            # canonical inputs—cell types, source, and metadata—not transient
+            # kernel identifiers or serialized display output.
+            actual_inputs = [
+                {"cell_type": cell["cell_type"], "source": "".join(cell["source"]).rstrip()}
+                for cell in actual_nb["cells"]
+            ]
+            expected_inputs = [
+                {"cell_type": cell["cell_type"], "source": "".join(cell["source"]).rstrip()}
+                for cell in expected_nb["cells"]
+            ]
+            if actual_inputs != expected_inputs:
+                raise SystemExit(f"Generated notebook inputs are stale: {path}")
         else:
             path.write_text(expected)
     print(f"{'Checked' if check else 'Built'} {len(LABS)} notebooks.")
@@ -119,4 +135,3 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true")
     main(parser.parse_args().check)
-

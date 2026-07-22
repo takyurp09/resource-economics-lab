@@ -29,6 +29,8 @@ For Conda users: `conda env create -f environment.yml && conda activate resource
 
 Open [`portal/index.html`](portal/index.html) for the visual course navigator or begin with [`labs/01_scarcity_discounting.ipynb`](labs/01_scarcity_discounting.ipynb).
 
+All notebooks are committed with executed outputs, so GitHub displays the completed calculations and figures immediately. Run `make build` to regenerate and validate them locally.
+
 ## Curriculum
 
 | Arc | Module | Demonstration | Central skill |
