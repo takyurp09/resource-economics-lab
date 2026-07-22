@@ -1,0 +1,29 @@
+{
+  "generated_utc": "2026-07-22T08:21:49.070769+00:00",
+  "file": "world_bank_resource_panel.csv",
+  "sha256": "eb53872cc96fcdac1eabbc2ffaabe8f909517203b31b004b43b8e9a2eed50f79",
+  "coverage": {
+    "countries": [
+      "USA",
+      "CAN",
+      "BRA",
+      "NOR",
+      "BGD",
+      "IDN",
+      "GHA",
+      "CHL"
+    ],
+    "years": "2000:2023"
+  },
+  "source": "World Bank Open Data API v2",
+  "source_url": "https://api.worldbank.org/v2/",
+  "indicators": {
+    "forest_share": "AG.LND.FRST.ZS",
+    "freshwater_withdrawal_share": "ER.H2O.FWTL.ZS",
+    "capture_fisheries_tonnes": "ER.FSH.CAPT.MT",
+    "natural_resource_rents_gdp": "NY.GDP.TOTL.RT.ZS",
+    "oil_rents_gdp": "NY.GDP.PETR.RT.ZS",
+    "adjusted_net_savings_gni": "NY.ADJ.SVNG.GN.ZS"
+  },
+  "license_note": "World Bank data are used under the World Bank data terms of use."
+}

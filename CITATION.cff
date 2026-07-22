@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+title: Resource Economics Lab
+message: Please cite this repository if you use or adapt its teaching materials.
+type: software
+authors:
+  - family-names: Tahmid
+    given-names: Muhammad Taky
+repository-code: https://github.com/takyurp09/resource-economics-lab
+license: MIT
+version: 1.0.0
+date-released: 2026-07-22
+

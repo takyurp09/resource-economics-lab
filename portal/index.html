@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Resource Economics Lab: an open, computational course in scarcity, valuation, and dynamic resource management by Muhammad Taky Tahmid.">
+  <title>Resource Economics Lab — Muhammad Taky Tahmid</title>
+  <style>
+    :root {
+      --paper:#f3efe3; --paper-light:#fbf8ef; --ink:#17231d; --pine:#183f32;
+      --copper:#984824; --copper-light:#e59a75; --river:#36778a; --moss:#76906b; --rule:#c9c1ad;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", "Gill Sans", "Segoe UI", sans-serif;
+      --shadow: 0 18px 46px rgba(23,35,29,.12);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--sans);line-height:1.55}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.19;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E")}
+    a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+    a:hover{color:var(--copper)}
+    :focus-visible{outline:3px solid var(--river);outline-offset:4px}
+    .skip{position:absolute;left:1rem;top:-5rem;background:var(--ink);color:white;padding:.7rem 1rem;z-index:99}
+    .skip:focus{top:1rem}
+    .wrap{width:min(1180px,calc(100% - 40px));margin:auto}
+    nav{border-bottom:1px solid rgba(23,35,29,.25);background:rgba(243,239,227,.96)}
+    .nav-inner{min-height:68px;display:flex;align-items:center;gap:2rem}
+    .brand{font:700 1rem var(--serif);letter-spacing:.02em;text-decoration:none;margin-right:auto}
+    .brand span{color:var(--copper)}
+    .nav-links{display:flex;align-items:center;gap:1.5rem;font-size:.78rem;text-transform:uppercase;letter-spacing:.13em}
+    .nav-links a{text-decoration:none}
+    .github{border-left:1px solid var(--rule);padding-left:1.5rem;font-weight:700}
+    .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    header{position:relative;overflow:hidden;border-bottom:1px solid var(--rule);padding:76px 0 70px}
+    header:after{content:"";position:absolute;width:420px;height:420px;border:1px solid rgba(54,119,138,.22);border-radius:50%;right:-110px;top:-210px;box-shadow:0 0 0 50px rgba(54,119,138,.04),0 0 0 100px rgba(54,119,138,.03)}
+    .hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(500px,1.05fr);gap:58px;align-items:center}
+    .eyebrow{display:flex;align-items:center;gap:.7rem;color:var(--copper);font-size:.74rem;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:34px;border-top:2px solid currentColor}
+    h1,h2,h3{font-family:var(--serif);line-height:1.05;margin:0}
+    h1{font-size:clamp(3.6rem,7vw,6.8rem);letter-spacing:-.055em;max-width:720px;margin:.6rem 0 1.5rem}
+    .lede{font:1.22rem/1.65 var(--serif);max-width:590px;color:#34453d;margin:0 0 2rem}
+    .actions{display:flex;flex-wrap:wrap;gap:.8rem}
+    .button{display:inline-flex;align-items:center;gap:.75rem;padding:.8rem 1.05rem;border:1px solid var(--ink);text-decoration:none;font-size:.78rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;transition:.2s ease}
+    .button.primary{background:var(--pine);border-color:var(--pine);color:#fff}
+    .button:hover{transform:translateY(-2px);box-shadow:5px 5px 0 var(--copper);color:inherit;background:var(--paper-light)}
+    .button.primary:hover{color:var(--pine)}
+    .model{position:relative;background:var(--pine);color:var(--paper-light);padding:27px 28px 25px;box-shadow:15px 15px 0 var(--copper);margin:0}
+    .model-top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.22);padding-bottom:18px;margin-bottom:24px}
+    .model-kicker{font-size:.67rem;letter-spacing:.17em;text-transform:uppercase;color:#c6d8ce}
+    .period{font:italic 1rem var(--serif);color:#c6d8ce}
+    .flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:19px;align-items:stretch}
+    .node{position:relative;min-height:142px;border:1px solid rgba(255,255,255,.3);padding:14px 12px;display:flex;flex-direction:column;justify-content:space-between}
+    .node:not(:last-child):after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--copper-light);font-size:1.2rem;animation:pulse 2s ease-in-out infinite;z-index:2}
+    .node small{font-size:.59rem;text-transform:uppercase;letter-spacing:.11em;color:#d7e3dc}
+    .node strong{font:1.65rem var(--serif);font-variant-numeric:tabular-nums}
+    .stockbar{height:8px;background:rgba(255,255,255,.16);overflow:hidden;margin-top:10px}
+    .stockbar span{display:block;height:100%;background:var(--river);width:68%;transition:width .35s ease}
+    .node label{font-size:.59rem;text-transform:uppercase;letter-spacing:.11em;color:#d7e3dc}
+    input[type=range]{width:100%;accent-color:var(--copper-light);margin:.7rem 0 .25rem}
+    .model figcaption{border-top:1px solid rgba(255,255,255,.22);padding-top:13px;margin-top:18px;font:italic .91rem var(--serif);color:#dbe7e0}
+    @keyframes pulse{50%{transform:translateX(4px);opacity:.55}}
+    section{padding:88px 0;border-bottom:1px solid var(--rule)}
+    .section-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:42px}
+    .section-head h2{font-size:clamp(2.5rem,4.5vw,4.5rem);letter-spacing:-.045em}
+    .section-head p{margin:0;max-width:520px;color:#46574e}
+    .arcs{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+    .arc{padding:34px 28px 38px;border-right:1px solid var(--rule)}
+    .arc:last-child{border:0}.arc-no{font:italic 1.05rem var(--serif);color:var(--copper)}
+    .arc h3{font-size:1.75rem;margin:1.3rem 0 .7rem}.arc p{margin:0;color:#4b5b53}
+    .modules{display:grid;grid-template-columns:repeat(4,1fr);counter-reset:module;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+    .module{counter-increment:module;min-height:210px;padding:24px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;display:flex;flex-direction:column;transition:.22s ease;background:rgba(255,255,255,.08)}
+    .module:before{content:counter(module,decimal-leading-zero);font:italic .85rem var(--serif);color:var(--copper)}
+    .module strong{font:1.22rem/1.15 var(--serif);margin:auto 0 .7rem}
+    .module span{font-size:.74rem;color:#56665d}.module:hover{background:var(--pine);color:white;transform:translateY(-5px);box-shadow:0 7px 0 var(--copper)}
+    .module:hover span,.module:hover:before{color:#d9e3dd}
+    .labs-section{background:var(--ink);color:var(--paper)}
+    .labs-section .section-head p{color:#bdc8c1}.labs-section .eyebrow{color:#d6845d}
+    .lab-stack{border-top:1px solid rgba(255,255,255,.24)}
+    .lab{display:grid;grid-template-columns:80px 1.2fr 1fr 80px;gap:25px;align-items:center;padding:24px 4px;border-bottom:1px solid rgba(255,255,255,.2);text-decoration:none;transition:.2s}
+    .lab:hover{padding-left:18px;color:#fff;background:rgba(255,255,255,.035)}
+    .lab-num{font:italic 1rem var(--serif);color:#d6845d}.lab h3{font-size:1.55rem}
+    .lab p{font-size:.85rem;color:#bdc8c1;margin:0}.lab-arrow{font-size:1.5rem;color:#d6845d;text-align:right}
+    .source{display:inline-block;margin-top:.45rem;text-transform:uppercase;letter-spacing:.11em;font-size:.63rem;color:#92b7c1}
+    .repro{background:var(--river);color:white;padding:48px 0}
+    .repro-grid{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:0;align-items:center}
+    .repro h2{font-size:2rem}.proof{border-left:1px solid rgba(255,255,255,.35);padding:8px 22px}
+    .proof strong{display:block;font:1.12rem var(--serif)}.proof span{font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:#fff}
+    .profile{display:grid;grid-template-columns:1fr 1.3fr;gap:90px;align-items:start}
+    .profile h2{font-size:clamp(2.8rem,5vw,5.2rem);letter-spacing:-.05em}.profile-copy{font:1.05rem/1.75 var(--serif)}
+    .profile-copy p:first-child:first-letter{float:left;font:4.2rem/.8 var(--serif);color:var(--copper);padding:.12rem .5rem 0 0}
+    .notice{border-left:3px solid var(--copper);padding-left:18px;margin-top:2rem;font: .82rem/1.55 var(--sans);color:#536159}
+    footer{background:var(--pine);color:#dce7e0;padding:34px 0}
+    .footer-inner{display:flex;align-items:center;justify-content:space-between;gap:30px;font-size:.76rem}.footer-inner a{color:white}
+    .reveal{animation:rise .65s both}.reveal:nth-child(2){animation-delay:.09s}.reveal:nth-child(3){animation-delay:.18s}
+    @keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+    @media (max-width:900px){
+      .hero-grid,.section-head,.profile{grid-template-columns:1fr}.hero-grid{gap:50px}.modules{grid-template-columns:repeat(3,1fr)}
+      .repro-grid{grid-template-columns:1fr 1fr}.repro h2{grid-column:1/-1;margin-bottom:24px}.proof{margin:8px 0}.profile{gap:35px}
+    }
+    @media (max-width:650px){
+      .wrap{width:min(100% - 28px,1180px)}.nav-inner{min-height:58px;flex-wrap:wrap;gap:.4rem;padding:10px 0}.brand{padding-bottom:4px}.nav-links{order:2;width:100%;overflow-x:auto;gap:1.2rem;padding:8px 0 3px;border-top:1px solid var(--rule);scrollbar-width:thin}.nav-links a{white-space:nowrap}.github{border:0;padding:0}
+      header{padding:55px 0 60px}.hero-grid{grid-template-columns:1fr}.model{padding:21px 18px;box-shadow:8px 8px 0 var(--copper)}
+      .flow{grid-template-columns:1fr;gap:24px}.node{min-height:102px}.node strong{font-size:1.55rem}.node:not(:last-child):after{content:"↓";right:auto;left:50%;top:auto;bottom:-24px;transform:translateX(-50%)}
+      section{padding:64px 0}.arcs{grid-template-columns:1fr}.arc{border-right:0;border-bottom:1px solid var(--rule)}.arc:last-child{border:0}
+      .modules{grid-template-columns:1fr 1fr}.module{min-height:175px;padding:18px}.lab{grid-template-columns:38px 1fr 32px;gap:12px}.lab p{grid-column:2}.lab-arrow{grid-column:3;grid-row:1/3}
+      .repro-grid{grid-template-columns:1fr}.repro h2{grid-column:auto}.proof{border-left:0;border-top:1px solid rgba(255,255,255,.3);padding:13px 0}.footer-inner{align-items:flex-start;flex-direction:column}
+    }
+    @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav aria-label="Primary navigation">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top">R<span>/</span>EL</a>
+      <div class="nav-links">
+        <a href="#curriculum">Curriculum</a><a href="#labs">Labs</a><a href="#reproducibility">Reproducibility</a>
+        <a class="github" href="https://github.com/takyurp09/resource-economics-lab">GitHub ↗</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <header id="top">
+      <div class="wrap hero-grid">
+        <div class="reveal">
+          <div class="eyebrow">Open computational course</div>
+          <h1>Resource<br>Economics Lab</h1>
+          <p class="lede">Turn scarcity, stocks, and time into testable policy models. Learn the theory—then interrogate it with transparent code and real data.</p>
+          <div class="actions"><a class="button primary" href="../README.md">Start the course <span>→</span></a><a class="button" href="#labs">Browse labs <span>↓</span></a></div>
+        </div>
+        <figure class="model reveal" aria-labelledby="model-title">
+          <div class="model-top"><div><div class="model-kicker">Stock-flow field model</div><strong>Choose today. Inherit tomorrow.</strong></div><span class="period">t → t+1</span></div>
+          <div class="flow">
+            <div class="node"><small>1 · Current stock Sₜ</small><strong>100</strong><div class="stockbar"><span id="stock-now" style="width:100%"></span></div></div>
+            <div class="node"><label for="harvest">2 · Harvest hₜ</label><strong><output id="harvest-out">32</output></strong><input id="harvest" type="range" min="5" max="90" value="32" aria-describedby="model-caption"></div>
+            <div class="node"><small>3 · Shadow value λₜ</small><strong><output id="rent">1.47</output></strong><small>Scarcity rent</small></div>
+            <div class="node"><small>4 · Next stock Sₜ₊₁</small><strong id="remaining">68</strong><div class="stockbar"><span id="stock-next"></span></div></div>
+          </div>
+          <figcaption id="model-caption"><span id="model-title">A four-stage resource decision:</span> inherited stock shapes harvest, scarcity rent, and the stock left for the next period.</figcaption>
+          <p class="sr-only" id="model-status" aria-live="polite" aria-atomic="true"></p>
+        </figure>
+      </div>
+    </header>
+
+    <section id="curriculum">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Course architecture</div><h2>Three arcs.<br>One connected system.</h2></div><p>Begin with the value of environmental assets, confront policy trade-offs, then move through time to manage stocks that regenerate—or disappear.</p></div>
+        <div class="arcs">
+          <article class="arc"><span class="arc-no">Arc I · 01–03</span><h3>Foundations &amp; valuation</h3><p>Scarcity, discounting, nonmarket value, externalities, and the institutions used to govern them.</p></article>
+          <article class="arc"><span class="arc-no">Arc II · 04–05</span><h3>Policy &amp; climate</h3><p>Instrument choice, climate damages, uncertainty, and the ethical weight placed on future welfare.</p></article>
+          <article class="arc"><span class="arc-no">Arc III · 06–12</span><h3>Dynamic management</h3><p>Optimization across time for minerals, fisheries, forests, water, biodiversity, and sustainable wealth.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="module-title">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Twelve modules</div><h2 id="module-title">Theory becomes an experiment.</h2></div><p>Each module pairs economic reasoning with a reproducible notebook, interpretation prompts, and an applied policy question.</p></div>
+        <div class="modules">
+          <a class="module" href="../modules/01_scarcity_discounting.md"><strong>Scarcity &amp; discounting</strong><span>Present value · intertemporal choice</span></a>
+          <a class="module" href="../modules/02_environmental_valuation.md"><strong>Valuation</strong><span>Revealed and stated preferences</span></a>
+          <a class="module" href="../modules/03_pollution_policy.md"><strong>Pollution policy</strong><span>Taxes · standards · permits</span></a>
+          <a class="module" href="../modules/04_climate_economics.md"><strong>Climate</strong><span>Damages · uncertainty · equity</span></a>
+          <a class="module" href="../modules/05_dynamic_optimization.md"><strong>Dynamic optimization</strong><span>States · controls · co-states</span></a>
+          <a class="module" href="../modules/06_exhaustible_resources.md"><strong>Exhaustible resources</strong><span>Hotelling rule · depletion</span></a>
+          <a class="module" href="../modules/07_green_paradox.md"><strong>Green paradox</strong><span>Anticipation · extraction timing</span></a>
+          <a class="module" href="../modules/08_fishery_bioeconomics.md"><strong>Fishery bioeconomics</strong><span>Growth · effort · harvest</span></a>
+          <a class="module" href="../modules/09_fishery_governance.md"><strong>Fishery governance</strong><span>Open access · catch shares</span></a>
+          <a class="module" href="../modules/10_forest_rotation.md"><strong>Forest rotation</strong><span>Faustmann · carbon value</span></a>
+          <a class="module" href="../modules/11_water_biodiversity.md"><strong>Water &amp; biodiversity</strong><span>Allocation · conservation</span></a>
+          <a class="module" href="../modules/12_sustainability_capstone.md"><strong>Sustainability capstone</strong><span>Wealth · limits · synthesis</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="labs-section" id="labs">
+      <div class="wrap">
+        <div class="section-head"><div><div class="eyebrow">Featured field labs</div><h2>Models with<br>mud on their boots.</h2></div><p>Calibrate canonical resource models, test their assumptions, and document where evidence resists the cleanest theory.</p></div>
+        <div class="lab-stack">
+          <a class="lab" href="../labs/06_exhaustible_resources.ipynb"><span class="lab-num">01</span><h3>Hotelling extraction paths</h3><p>Track price, rent, and depletion across minerals and energy markets.<br><span class="source">EIA · FRED · World Bank</span></p><span class="lab-arrow">↗</span></a>
+          <a class="lab" href="../labs/08_fishery_bioeconomics.ipynb"><span class="lab-num">02</span><h3>Gordon–Schaefer fisheries</h3><p>Compare open access, maximum sustainable yield, and economic optimum.<br><span class="source">NOAA · FAO when included</span></p><span class="lab-arrow">↗</span></a>
+          <a class="lab" href="../labs/10_forest_rotation.ipynb"><span class="lab-num">03</span><h3>Faustmann rotation</h3><p>Find optimal harvest age under timber, carbon, and discount-rate scenarios.<br><span class="source">World Bank · calibrated scenarios</span></p><span class="lab-arrow">↗</span></a>
+          <a class="lab" href="../labs/11_water_biodiversity.ipynb"><span class="lab-num">04</span><h3>Water scarcity allocation</h3><p>Recover scarcity rents and evaluate competing allocation rules.<br><span class="source">World Bank · public indicators</span></p><span class="lab-arrow">↗</span></a>
+          <a class="lab" href="../labs/12_sustainability_capstone.ipynb"><span class="lab-num">05</span><h3>Sustainable wealth</h3><p>Connect depletion, adjusted savings, and development in one audit.<br><span class="source">World Bank · reproducible download</span></p><span class="lab-arrow">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <aside class="repro" id="reproducibility" aria-labelledby="repro-title">
+      <div class="wrap repro-grid"><h2 id="repro-title">Reproducible by design.</h2><div class="proof"><strong>One command</strong><span>Build the full course</span></div><div class="proof"><strong>Tested</strong><span>Models &amp; outputs</span></div><div class="proof"><strong>Traceable</strong><span>Data provenance</span></div><div class="proof"><strong>Portable</strong><span>Downloadable notebooks</span></div></div>
+    </aside>
+
+    <section id="about">
+      <div class="wrap profile">
+        <div><div class="eyebrow">Author &amp; provenance</div><h2>Muhammad<br>Taky Tahmid</h2></div>
+        <div class="profile-copy"><p>This public learning laboratory translates economic theory into reproducible analysis for students, instructors, researchers, and technical teams. It emphasizes the full chain of evidence: state the model, locate the data, test assumptions, visualize uncertainty, and interpret policy consequences.</p><p>Based on topics studied in <strong>MAST/ECON 675: Resource Economics</strong>, Fall 2022, taught by <strong>Dr. Anna Birkenbach</strong>.</p><p class="notice">This repository is an independent educational extension. It does not redistribute restricted course materials, proprietary content, or assignment answer keys. Data sources and adaptations are documented within each module.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap footer-inner"><span>© 2026 Muhammad Taky Tahmid · Resource Economics Lab</span><span><a href="../LICENSE">License</a> · <a href="../README.md">Repository guide</a> · <a href="https://github.com/takyurp09/resource-economics-lab">Source ↗</a></span></div></footer>
+  <script>
+    (() => {
+      const slider=document.getElementById('harvest'), harvest=document.getElementById('harvest-out'), remaining=document.getElementById('remaining'), rent=document.getElementById('rent'), bar=document.getElementById('stock-next'), status=document.getElementById('model-status');
+      let announce;
+      function update(initial=false){const h=Number(slider.value), s=100-h, scarcity=1+(h/100)*1.46;harvest.value=h;remaining.textContent=s;rent.value=scarcity.toFixed(2);bar.style.width=s+'%';clearTimeout(announce);if(!initial){announce=setTimeout(()=>{status.textContent=`Harvest ${h} units; next stock ${s}; shadow value ${scarcity.toFixed(2)}.`},350)}}
+      slider.addEventListener('input',()=>update(false));update(true);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+name: resource-economics-lab
+channels: [conda-forge]
+dependencies:
+  - python=3.11
+  - jupyter
+  - matplotlib
+  - numpy
+  - pandas
+  - requests
+  - scipy
+  - seaborn
+  - pytest
+  - pip
+  - pip:
+      - -e .
+
